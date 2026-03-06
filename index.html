@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Qadınlar Günü</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #000000, #ff69b4); /* qara-çəhrayı fon */
+  overflow: hidden;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Çəmənlik */
+.grass {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(#228B22, #006400);
+}
+
+/* Təbrik kartı */
+#card {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  text-align: center;
+  opacity: 0;
+  transition: 2s;
+}
+
+#card h1 {
+  color: #d6006e;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+#card p {
+  color: #444;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Güllər */
+.flower {
+  position: absolute;
+  font-size: 28px;
+  bottom: 160px;
+  animation: sway 4s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Kəpənəklər */
+.butterfly {
+  position: absolute;
+  font-size: 30px;
+  animation: fly 12s linear infinite;
+}
+
+@keyframes fly {
+  0% { transform: translateX(-50px) translateY(0); }
+  50% { transform: translateX(50vw) translateY(-200px); }
+  100% { transform: translateX(100vw) translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div id="card">
+  <h1>Qadınlar günün mübarək</h1>
+  <p>dünyanın ən gözəl <span style="color:#d6006e; text-transform:uppercase;">ANASI❤️🫶</span></p>
+</div>
+
+<div class="grass"></div>
+
+<script>
+let flowers = ["🌸","🌹","🌺","🌷","🌼"];
+for(let i=0;i<25;i++){
+  let f=document.createElement("div");
+  f.className="flower";
+  f.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left=Math.random()*100+"%";
+  document.body.appendChild(f);
+}
+
+let butterflies = ["🦋","🦋"];
+for(let i=0;i<6;i++){
+  let b=document.createElement("div");
+  b.className="butterfly";
+  b.innerHTML=butterflies[Math.floor(Math.random()*butterflies.length)];
+  b.style.top=Math.random()*50+"%";
+  b.style.left=Math.random()*50+"%";
+  b.style.animationDelay=(Math.random()*6)+"s";
+  document.body.appendChild(b);
+}
+
+setTimeout(()=>{
+  document.getElementById("card").style.opacity=1;
+},3000);
+</script>
+
+</body>
+</html>
